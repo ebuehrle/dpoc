@@ -61,7 +61,7 @@ save("roundabout4.pdf", Axis([
         20*D[1:50:end, "vy"]/3,
         style="-stealth, blue, no markers"
     );
-    Plots.Linear(vehicle( 0.2*20,-1.0*20, 0.0*20, 0.1*20,5,2), style="brown, no markers, solid");
+    Plots.Linear(vehicle( 0.2*20,-1.0*20, 0.0*20, 0.1*20,5,2), style="orange, no markers, solid");
     Plots.Linear(vehicle(-1.0*20, 0.8*20,-0.1*20, 0.05*20,5,2), style="red, no markers, solid");
     [Plots.Linear(20*m, style="white, solid, no markers") for m in map_ways]
 ], xmin=-20, xmax=20, ymin=-20, ymax=20, xlabel="Easting (m)", ylabel="Northing (m)", style="colorbar style={title=Density}"))

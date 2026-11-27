@@ -53,7 +53,7 @@ optimize!(m)
 q = let v = monomials(x[1:2],0:d)
     v'*inv(integrate.(v*v',μ))*v
 end
-save("roundabout.pdf", Axis([
+save("roundabout2.pdf", Axis([
     Plots.Image((x,y)->1/q(x/20,y/20),(-20,20),(-20,20));
     Plots.Quiver(
         20*D[1:50:end, "x"],
@@ -62,6 +62,6 @@ save("roundabout.pdf", Axis([
         20*D[1:50:end, "vy"]/3,
         style="-stealth, blue, no markers"
     );
-    Plots.Linear(vehicle(20*0.3,20*(-0.5),20*0.1,20*0.15,5,2), style="brown, no markers, solid");
+    Plots.Linear(vehicle(20*0.3,20*(-0.5),20*0.1,20*0.15,5,2), style="orange, no markers, solid");
     [Plots.Linear(20*m, style="white, solid, no markers") for m in map_ways]
 ], xmin=-20, xmax=20, ymin=-20, ymax=20, xlabel="Easting (m)", ylabel="Northing (m)", style="colorbar style={title=Density}"))
